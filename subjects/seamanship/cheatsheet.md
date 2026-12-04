@@ -3,8 +3,8 @@
 **המבחן:** 50 שאלות אמריקאיות מתוך מאגר של 362 · 2 נק' לשאלה · ציון עובר 90 · 90 דקות
 **The exam:** 50 multiple-choice questions drawn from a pool of 362 · 2 pts each · pass 90 · 90 min
 
-> **הכלל שמייחד את המבחן הזה:** טעות בשאלת חוקי דרך — שתוצאתה עלולה להיות התנגשות או פגיעה בנפש — פוסלת את הבחינה כולה, גם בציון גבוה מ-90.
-> **The rule unique to this exam:** one wrong answer on a rule-of-the-road question fails the paper.
+> **הכלל שמייחד את המבחן הזה:** טעות בשאלת חובה — שאלה שטעות בה עלולה להוביל להתנגשות, לסיכון חיי אדם או לאי-זיהוי אות מצוקה — פוסלת את הבחינה כולה, גם בציון גבוה מ-90. בתרגול, שאלת חובה מסומנת אחרי שעונים עליה.
+> **The rule unique to this exam:** one wrong answer on a must-pass question fails the paper.
 
 > דף עזר זה נכתב עבור האפליקציה על בסיס מאגר השאלות הרשמי — הוא איננו מסמך רשמי.
 > This sheet was authored for the app from the official pool — it is not an official document.

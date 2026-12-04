@@ -9,6 +9,7 @@ import {
   savePracticePos,
   toggleBookmark,
 } from '../lib/progress.js';
+import { criticalIds } from '../lib/exam.js';
 import { newSeed, rng, shuffle } from '../lib/rng.js';
 import { cheatsheetSnippet } from '../lib/snippet.js';
 import { strings } from '../lib/i18n.js';
@@ -19,14 +20,16 @@ import { strings } from '../lib/i18n.js';
 // which used to shift the current index onto a different question
 // while its reveal state was still showing — marking the wrong one — or,
 // when the shrink landed on an empty array, crash the screen outright.
-const buildQuestions = (subject, topic, onlyWrong, onlyMarked, seed) => {
+const buildQuestions = (subject, topic, onlyWrong, onlyMarked, onlyCritical, seed) => {
   const wrong = new Set(loadWrongQueue(subject.slug));
   const marked = new Set(loadBookmarks(subject.slug));
+  const critical = criticalIds(subject);
   const filtered = subject.questions.filter(
     (q) =>
       (!topic || q.topic === topic) &&
       (!onlyWrong || wrong.has(q.id)) &&
-      (!onlyMarked || marked.has(q.id)),
+      (!onlyMarked || marked.has(q.id)) &&
+      (!onlyCritical || critical.has(q.id)),
   );
   return shuffle(filtered, rng(seed));
 };
@@ -50,7 +53,7 @@ export default function Practice({ subject }) {
     const saved = loadPracticePos(subject.slug);
     if (!saved) return null;
     // Older saves kept only the seed; rebuild their order the way they did.
-    const ids = (saved.ids ?? buildQuestions(subject, saved.topic, saved.onlyWrong, saved.onlyMarked, saved.seed).map((q) => q.id))
+    const ids = (saved.ids ?? buildQuestions(subject, saved.topic, saved.onlyWrong, saved.onlyMarked, false, saved.seed).map((q) => q.id))
       .filter((id) => subject.byId.has(id));
     return ids.length ? { ...saved, ids, total: ids.length } : null;
   }, [subject]);
@@ -59,6 +62,7 @@ export default function Practice({ subject }) {
   const [topic, setTopic] = useState(null);
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [onlyMarked, setOnlyMarked] = useState(false);
+  const [onlyCritical, setOnlyCritical] = useState(false);
   // The pick per position, so stepping back shows the question as it was left
   // (already revealed) instead of letting it be answered twice.
   const [picks, setPicks] = useState({});
@@ -74,8 +78,8 @@ export default function Practice({ subject }) {
   const questions = useMemo(
     () => (order
       ? order.map((id) => subject.byId.get(id))
-      : buildQuestions(subject, topic, onlyWrong, onlyMarked, seed)),
-    [subject, topic, onlyWrong, onlyMarked, seed, order],
+      : buildQuestions(subject, topic, onlyWrong, onlyMarked, onlyCritical, seed)),
+    [subject, topic, onlyWrong, onlyMarked, onlyCritical, seed, order],
   );
 
   // Remember the position, so leaving (or a reload) can offer to pick up here
@@ -83,9 +87,10 @@ export default function Practice({ subject }) {
   // pending so it can't overwrite the very save it's about to offer.
   useEffect(() => {
     if (pending) return;
-    savePracticePos(subject.slug, { topic, onlyWrong, onlyMarked, cursor, picks, ids: questions.map((q) => q.id) });
-  }, [subject.slug, topic, onlyWrong, onlyMarked, cursor, picks, questions, pending]);
+    savePracticePos(subject.slug, { topic, onlyWrong, onlyMarked, onlyCritical, cursor, picks, ids: questions.map((q) => q.id) });
+  }, [subject.slug, topic, onlyWrong, onlyMarked, onlyCritical, cursor, picks, questions, pending]);
 
+  const critical = useMemo(() => criticalIds(subject), [subject]);
   const question = questions[cursor % Math.max(questions.length, 1)];
   const picked = picks[cursor] ?? null;
 
@@ -111,6 +116,7 @@ export default function Practice({ subject }) {
     setTopic(resumable.topic);
     setOnlyWrong(resumable.onlyWrong);
     setOnlyMarked(Boolean(resumable.onlyMarked));
+    setOnlyCritical(Boolean(resumable.onlyCritical));
     setOrder(resumable.ids);
     setPicks(resumable.picks ?? {});
     setCursor(resumable.cursor);
@@ -127,6 +133,7 @@ export default function Practice({ subject }) {
       resumable.topic,
       resumable.onlyWrong ? t.wrongOnes : null,
       resumable.onlyMarked ? t.markedOnes : null,
+      resumable.onlyCritical ? t.mustPassOnes : null,
     ].filter(Boolean);
     const label = parts.length ? parts.join(' · ') : t.allQuestions;
     return (
@@ -140,6 +147,9 @@ export default function Practice({ subject }) {
     );
   }
 
+  // Shown only after answering, like the real exam, which doesn't say which
+  // questions are must-pass.
+  const mustPass = picked && question && critical.has(question.id);
   const snippet = picked && question && picked !== question.correct
     ? cheatsheetSnippet(subject, question)
     : null;
@@ -149,8 +159,8 @@ export default function Practice({ subject }) {
       <div className="chips">
         <button
           type="button"
-          className={`chip ${!topic && !onlyWrong && !onlyMarked ? 'on' : ''}`}
-          onClick={() => reset(() => { setTopic(null); setOnlyWrong(false); setOnlyMarked(false); })}
+          className={`chip ${!topic && !onlyWrong && !onlyMarked && !onlyCritical ? 'on' : ''}`}
+          onClick={() => reset(() => { setTopic(null); setOnlyWrong(false); setOnlyMarked(false); setOnlyCritical(false); })}
         >
           {t.allQuestions}
         </button>
@@ -168,6 +178,15 @@ export default function Practice({ subject }) {
         >
           ★ {t.markedOnes} ({bookmarks.length})
         </button>
+        {critical.size > 0 && (
+          <button
+            type="button"
+            className={`chip ${onlyCritical ? 'on' : ''}`}
+            onClick={() => reset(() => setOnlyCritical((v) => !v))}
+          >
+            ⚠ {t.mustPassOnes} ({critical.size})
+          </button>
+        )}
       </div>
 
       <div className="chips">
@@ -200,6 +219,7 @@ export default function Practice({ subject }) {
             index={cursor % questions.length}
             total={questions.length}
           >
+            {mustPass && <p className="notice" style={{ marginTop: 12 }}>⚠ {t.mustPass}</p>}
             {snippet && (
               <div className="notice info" style={{ marginTop: 12 }}>
                 <b>{t.fromCheatsheet}</b>

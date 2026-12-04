@@ -169,16 +169,18 @@ function validate(slug) {
   for (const q of questions) topics.set(q.topic, (topics.get(q.topic) ?? 0) + 1);
   if (topics.size === 0) errors.push('no topics found — the topic filters would be empty');
 
-  // Disqualifying topics are named as free text, so a typo would silently
-  // switch the rule off instead of failing anything.
+  // Must-pass questions are listed by id, so a typo would silently drop a
+  // question from the rule instead of failing anything.
   const critical = pool.exam?.critical;
   if (critical !== undefined) {
-    if (!Array.isArray(critical.topics) || critical.topics.length === 0) {
-      errors.push('exam.critical.topics must be a non-empty array');
+    if (!Array.isArray(critical.ids) || critical.ids.length === 0) {
+      errors.push('exam.critical.ids must be a non-empty array');
     } else {
-      for (const t of critical.topics) {
-        if (!topics.has(t)) errors.push(`exam.critical names topic "${t}", which no question uses`);
+      const known = new Set(questions.map((q) => q.id));
+      for (const id of critical.ids) {
+        if (!known.has(id)) errors.push(`exam.critical lists id ${id}, which no question has`);
       }
+      if (new Set(critical.ids).size !== critical.ids.length) errors.push('exam.critical.ids has duplicates');
     }
     if (!critical.note?.trim()) errors.push('exam.critical.note must explain the rule to the learner');
     if (!critical.label?.trim()) errors.push('exam.critical.label must name the disqualifying family');

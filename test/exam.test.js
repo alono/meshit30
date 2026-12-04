@@ -78,12 +78,16 @@ test('the score decides the pass, and an unanswered question is wrong', () => {
 });
 
 test('one wrong critical question fails a paper whose score passes', () => {
-  const s = subject({ rules: 1, other: 9 }, { critical: { topics: ['rules'] } });
+  const s = subject({ rules: 1, other: 9 }, { critical: { ids: [1] } });
   const attempt = { questionIds: [1, 2, 3, 4, 5] };
   const result = scoreAttempt(s, attempt, { 1: 'ב', 2: 'א', 3: 'א', 4: 'א', 5: 'א' });
   assert.equal(result.score, 80);
   assert.equal(result.passed, false);
   assert.deepEqual(result.criticalMisses.map((r) => r.id), [1]);
+
+  // The same mistake on a question that isn't listed only costs points.
+  const unlisted = scoreAttempt(s, attempt, { 1: 'א', 2: 'ב', 3: 'א', 4: 'א', 5: 'א' });
+  assert.equal(unlisted.passed, true);
 });
 
 test('every real multiple-choice pool can build a full, proportional paper', () => {

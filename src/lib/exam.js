@@ -63,17 +63,19 @@ export function buildAttempt(subject, seed) {
 export const replayAttempt = (subject, attempt) => buildAttempt(subject, attempt.seed);
 
 /**
- * Topics whose questions disqualify the whole paper when answered wrong.
+ * Ids of the must-pass questions, which disqualify the whole paper when
+ * answered wrong.
  *
- * ימאות is scored this way: a wrong answer to a rule-of-the-road question —
- * one whose consequence is a collision or an injury — fails the exam whatever
- * the score. Subjects without an `exam.critical` block are unaffected.
+ * ימאות is scored this way: a wrong answer to a question whose consequence
+ * could be a collision, a risk to life or a missed distress signal fails the
+ * exam whatever the score. Subjects without an `exam.critical` block are
+ * unaffected.
  */
-export const criticalTopics = (subject) => new Set(subject.exam.critical?.topics ?? []);
+export const criticalIds = (subject) => new Set(subject.exam.critical?.ids ?? []);
 
 export function scoreAttempt(subject, attempt, answers) {
   const points = subject.exam.points_per_question;
-  const critical = criticalTopics(subject);
+  const critical = criticalIds(subject);
   const rows = attempt.questionIds.map((id) => {
     const q = subject.byId.get(id);
     const given = answers[id] ?? null;
@@ -83,7 +85,7 @@ export function scoreAttempt(subject, attempt, answers) {
       given,
       correct: q.correct,
       right: given === q.correct,
-      critical: critical.has(q.topic),
+      critical: critical.has(id),
     };
   });
 
