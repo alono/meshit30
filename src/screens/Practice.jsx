@@ -9,6 +9,7 @@ import {
   savePracticePos,
   toggleBookmark,
 } from '../lib/progress.js';
+import { criticalIds } from '../lib/exam.js';
 import { newSeed, rng, shuffle } from '../lib/rng.js';
 import { cheatsheetSnippet } from '../lib/snippet.js';
 import { strings } from '../lib/i18n.js';
@@ -140,6 +141,9 @@ export default function Practice({ subject }) {
     );
   }
 
+  // Shown only after answering, like the real exam, which doesn't say which
+  // questions are must-pass.
+  const mustPass = picked && question && criticalIds(subject).has(question.id);
   const snippet = picked && question && picked !== question.correct
     ? cheatsheetSnippet(subject, question)
     : null;
@@ -200,6 +204,7 @@ export default function Practice({ subject }) {
             index={cursor % questions.length}
             total={questions.length}
           >
+            {mustPass && <p className="notice" style={{ marginTop: 12 }}>⚠ {t.mustPass}</p>}
             {snippet && (
               <div className="notice info" style={{ marginTop: 12 }}>
                 <b>{t.fromCheatsheet}</b>
