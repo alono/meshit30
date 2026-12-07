@@ -408,7 +408,9 @@ a { color: var(--brand); }
 .signal-face > img { width: 100%; max-width: 240px; border-radius: 8px; }
 .signal-pairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .signal-pairs figure { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
-.signal-pairs img { display: block; width: 72px; border-radius: 6px; }
+.signal-pairs img { display: block; height: 80px; width: auto; border-radius: 6px; }
+/* A drag that starts on a plate must swipe the card, not drag the image. */
+.signal-face img { pointer-events: none; }
 
 /* ---------- misc ---------- */
 
