@@ -19,4 +19,6 @@ test('every pairing joins a light to a day sign or flag in the deck, both ways',
   }
   assert.deepEqual(partnersOf(82), []); // motor-sailing cone: no night partner
   assert.deepEqual(partnersOf(1), []); // sailing vessel: no day sign
+  assert.deepEqual(partnersOf(95), [13]); // Q345, one way only
+  assert.ok(!partnersOf(13).includes(95));
 });

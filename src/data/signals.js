@@ -155,15 +155,17 @@ export const SIGNALS = [
 // Night ↔ day pairings for the images practice: each light plate, keyed by its
 // number, lists the day signs (or flag) the same vessel shows by day. The
 // reverse direction is derived, so each pair is written once. Not every plate
-// has a partner — power-driven, sailing, submarine, short tows and harbour
+// has a partner — power-driven, sailing, submarine, short tows and entry/exit
 // lights show no day sign (Q20/Q313: plate 53 needs none).
-// Sources: exam answers Q14/Q314 (39→81), Q325 (55→84), Q342 (38→75),
+// Sources: owner review (27/73→77, pilots→flag H, 95→13 one way); exam answers Q14/Q314 (39→81), Q325 (55→84), Q342 (38→75),
 // Q73 (flag 98→70); plate colours (red pair = balls, green pair = diamonds,
 // 87–90); COLREGs rules 24–27 for the rest.
 export const DAY_FOR_LIGHT = {
   2: [75], 25: [75], 38: [75], 49: [75],                // מוגבל בשל שוקע — גליל
   9: [76], 31: [76], 32: [76], 56: [76],                // שולת מוקשים — שלושה כדורים (68: שליה מצד אחד, שני ירוקים — לא תואם)
-  61: [77],                                             // עוגן — כדור
+  27: [77], 61: [77],                                   // עוגן — כדור (27: אחד מארבעת פירושיו)
+  73: [77],                                             // אזהרת מזג אוויר ביציאה מנמל
+  10: [100], 21: [100], 34: [100], 46: [100],           // נתב — דגל H
   47: [78],                                             // גורר מוגבל בתמרון, משך מעל 200 מ׳
   22: [79], 35: [79], 42: [79], 67: [79],               // מוגבל בתמרון
   70: [79, 98],                                         // צלילה — מוגבל בתמרון / דגל A
@@ -177,12 +179,18 @@ export const DAY_FOR_LIGHT = {
   60: [86], 72: [86],                                   // גורר, משך מעל 200 מ׳ — מעוין
 };
 
+// One-way pairs: shown on the day card only. Q345 answers flag B (95) with
+// plate 13 as "a red light", but plate 13's own meaning is a sailing vessel,
+// so card 13 must not show flag B.
+const NIGHT_ONLY = { 95: [13] };
+
 /** Plates shown with `n` on the back of its card: by day for a light, by night otherwise. */
 export function partnersOf(n) {
   if (n <= 74) return DAY_FOR_LIGHT[n] ?? [];
   return Object.keys(DAY_FOR_LIGHT)
     .map(Number)
-    .filter((light) => DAY_FOR_LIGHT[light].includes(n));
+    .filter((light) => DAY_FOR_LIGHT[light].includes(n))
+    .concat(NIGHT_ONLY[n] ?? []);
 }
 
 /** The images-practice deck: every plate with an official meaning, minus the sound distractors and 127. */
