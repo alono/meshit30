@@ -39,6 +39,7 @@
 ```
 /                            מסך הבית
 /signals                     אורות וסימנים
+/signals/practice            תרגול תמונות
 /s/<slug>                    תפריט הנושא
 /s/<slug>/learn              שינון
 /s/<slug>/practice           תרגול

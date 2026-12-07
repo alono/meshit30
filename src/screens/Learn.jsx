@@ -18,8 +18,12 @@ import { read, write } from '../lib/storage.js';
 const ROUND_SIZES = [10, 15, 25];
 const DIRECTION_LABEL = { term: 'מונח ← הגדרה', definition: 'הגדרה ← מונח' };
 
-/** שינון — a dashboard, a finite round, a summary. */
-export default function Learn({ subject }) {
+/**
+ * שינון — a dashboard, a finite round, a summary.
+ * `faces` (optional) draws a card's front and back instead of its text; the
+ * images practice uses it. Card text still names the card in the summary.
+ */
+export default function Learn({ subject, faces }) {
   const [state, setState] = useState(() => loadDeck(subject.slug));
   const [topic, setTopic] = useState(null);
   const [prefs, setPrefs] = useState(() => read(subject.slug, 'prefs', { roundSize: 15 }));
@@ -81,7 +85,14 @@ export default function Learn({ subject }) {
 
   if (round) {
     return (
-      <Round round={round} onGrade={onGrade} onQuit={() => setRound(null)} onUndo={undo} canUndo={canUndo} />
+      <Round
+        round={round}
+        faces={faces}
+        onGrade={onGrade}
+        onQuit={() => setRound(null)}
+        onUndo={undo}
+        canUndo={canUndo}
+      />
     );
   }
   if (summary) {
@@ -208,7 +219,10 @@ function formatWhen(ts) {
 
 const SWIPE_THRESHOLD_RATIO = 0.35;
 
-function Round({ round, onGrade, onQuit, onUndo, canUndo }) {
+const TEXT_FACES = { front: (card) => card.front, back: (card) => card.back };
+
+function Round({ round, faces, onGrade, onQuit, onUndo, canUndo }) {
+  const face = faces ?? TEXT_FACES;
   const card = currentCard(round);
   const { answered, total } = roundProgress(round);
   const [flipped, setFlipped] = useState(false);
@@ -316,7 +330,7 @@ function Round({ round, onGrade, onQuit, onUndo, canUndo }) {
           {Math.min(answered + 1, total)} מתוך {total}
         </span>
         <span style={{ flex: 1 }} />
-        <span className="pill">{DIRECTION_LABEL[card.direction]}</span>
+        {!faces && <span className="pill">{DIRECTION_LABEL[card.direction]}</span>}
       </div>
       <p className="meta">{card.topic}</p>
 
@@ -327,9 +341,9 @@ function Round({ round, onGrade, onQuit, onUndo, canUndo }) {
             style={{ '--from': `${exiting.from}px` }}
             aria-hidden="true"
           >
-            <div className="flipcard flipped static">
+            <div className={`flipcard flipped static ${faces ? 'grow' : ''}`}>
               <span className="face back">
-                <span className="flash-answer">{exiting.card.back}</span>
+                <span className="flash-answer">{face.back(exiting.card)}</span>
               </span>
             </div>
             <span className={`stamp ${exiting.known ? 'know' : 'dont'}`}>
@@ -340,7 +354,7 @@ function Round({ round, onGrade, onQuit, onUndo, canUndo }) {
         <div className="swipe-wrap" ref={surface} style={dragStyle}>
         <button
           type="button"
-          className={`flipcard ${flipped ? 'flipped' : ''}`}
+          className={`flipcard ${flipped ? 'flipped' : ''} ${faces ? 'grow' : ''}`}
           onClick={() => {
             if (dragHappened.current) {
               dragHappened.current = false;
@@ -355,11 +369,11 @@ function Round({ round, onGrade, onQuit, onUndo, canUndo }) {
           aria-label={flipped ? 'הכרטיסייה חשופה' : 'הקשה לחשיפת הכרטיסייה'}
         >
           <span className="face front">
-            <span className="flash-main">{card.front}</span>
+            <span className="flash-main">{face.front(card)}</span>
             <span className="flash-hint">· הקשה לחשיפה ·</span>
           </span>
           <span className="face back">
-            <span className="flash-answer">{card.back}</span>
+            <span className="flash-answer">{face.back(card)}</span>
             <span className="flash-hint">{card.topic}</span>
           </span>
         </button>

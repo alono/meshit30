@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react';
-import { SECTIONS, SIGNALS } from '../data/signals.js';
+import { PRACTICE_SIGNALS, SECTIONS, SIGNALS, partnersOf } from '../data/signals.js';
+import Learn from './Learn.jsx';
+
+const src = (n) => `/signals/t-${String(n).padStart(3, '0')}.png`;
+const sectionOf = (n) => SECTIONS.find((s) => n >= s.range[0] && n <= s.range[1]);
 
 /**
  * אורות וסימנים — the official RASPAN booklet, browsable: every numbered image
  * with its official meaning, filterable by the booklet's own sections. Exam
  * questions reference these by "תמונה N", so the numbers stay front and centre.
  */
-export default function Signals() {
+export default function Signals({ onPractice }) {
   const [section, setSection] = useState(SECTIONS[0].id);
   const [query, setQuery] = useState('');
 
@@ -29,6 +33,10 @@ export default function Signals() {
         חוברת העזר הרשמית של רספ״ן למבחני משיט — כל תמונה עם פירושה הרשמי. השאלות בבחינה מפנות
         למספרי התמונות שכאן.
       </p>
+
+      <button type="button" className="btn start-round" onClick={onPractice}>
+        תרגול תמונות ◀
+      </button>
 
       <div className="chips">
         {SECTIONS.map((s) => (
@@ -59,7 +67,7 @@ export default function Signals() {
         {items.map((s) => (
           <figure key={s.n} className="card signal">
             <img
-              src={`/signals/t-${String(s.n).padStart(3, '0')}.png`}
+              src={src(s.n)}
               alt={`תמונה ${s.n}`}
               loading="lazy"
             />
@@ -72,4 +80,62 @@ export default function Signals() {
       </div>
     </>
   );
+}
+
+/*
+ * תרגול תמונות — every plate as a flip card: the image, then its official
+ * meaning. A light's back also shows its day sign, and a day sign's back its
+ * lights (DAY_FOR_LIGHT). Runs on the שינון engine, stored under 'signals'.
+ */
+const DECK = {
+  slug: 'signals',
+  terms: PRACTICE_SIGNALS.map((s) => ({
+    id: `t${s.n}`, // immutable: Leitner state keys off it
+    kind: 'fact', // one direction only — image to meaning
+    he: `תמונה ${s.n}`,
+    definition: s.he,
+    topic: { he: sectionOf(s.n).he },
+    n: s.n,
+  })),
+};
+const byId = new Map(DECK.terms.map((t) => [`${t.id}:term`, t]));
+
+const FACES = {
+  front: (card) => {
+    const { n } = byId.get(card.id);
+    const note = sectionOf(n).note;
+    return (
+      <span className="signal-face">
+        <img src={src(n)} alt={`תמונה ${n}`} />
+        {note && <small className="meta">{note}</small>}
+      </span>
+    );
+  },
+  back: (card) => {
+    const { n, definition } = byId.get(card.id);
+    const partners = partnersOf(n);
+    return (
+      <span className="signal-face">
+        <span className="pill">תמונה {n}</span>
+        <span>{definition}</span>
+        {partners.length > 0 && (
+          <>
+            <small className="meta">{n <= 74 ? 'ביום:' : 'בלילה:'}</small>
+            <span className="signal-pairs">
+              {partners.map((p) => (
+                <figure key={p}>
+                  <img src={src(p)} alt={`תמונה ${p}`} loading="lazy" />
+                  <figcaption>{p}</figcaption>
+                </figure>
+              ))}
+            </span>
+          </>
+        )}
+      </span>
+    );
+  },
+};
+
+export function SignalsPractice() {
+  return <Learn subject={DECK} faces={FACES} />;
 }

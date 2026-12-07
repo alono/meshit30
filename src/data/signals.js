@@ -151,3 +151,39 @@ export const SIGNALS = [
   // --- מצבי שייט ---
   'מצבים יחסיים בין כלי שייט (A–P): מבטי חרטום, ירכתיים ודפנות.',
 ].map((he, i) => ({ n: i + 1, he }));
+
+// Night ↔ day pairings for the images practice: each light plate, keyed by its
+// number, lists the day signs (or flag) the same vessel shows by day. The
+// reverse direction is derived, so each pair is written once. Not every plate
+// has a partner — power-driven, sailing, submarine, short tows and harbour
+// lights show no day sign (Q20/Q313: plate 53 needs none).
+// Sources: exam answers Q14/Q314 (39→81), Q325 (55→84), Q342 (38→75),
+// Q73 (flag 98→70); plate colours (red pair = balls, green pair = diamonds,
+// 87–90); COLREGs rules 24–27 for the rest.
+export const DAY_FOR_LIGHT = {
+  2: [75], 25: [75], 38: [75], 49: [75],                // מוגבל בשל שוקע — גליל
+  9: [76], 31: [76], 32: [76], 56: [76], 68: [76],      // שולת מוקשים — שלושה כדורים
+  61: [77],                                             // עוגן — כדור
+  47: [78],                                             // גורר מוגבל בתמרון, משך מעל 200 מ׳
+  11: [79], 22: [79], 35: [79], 42: [79], 59: [79], 67: [79], // מוגבל בתמרון
+  70: [79, 98],                                         // צלילה — מוגבל בתמרון / דגל A
+  20: [80], 33: [80], 45: [80], 57: [80], 66: [80],     // ללא שליטה — שני כדורים
+  7: [81], 39: [81],                                    // על שרטון — שלושה כדורים
+  8: [84], 19: [84], 29: [84], 44: [84], 51: [84], 55: [84], 64: [84], // דייג — שני חרוטים
+  4: [84, 85],                                          // דייג, ציוד מעל 150 מ׳
+  3: [87], 26: [87], 50: [87],                          // מכשול ומעבר בטוח
+  65: [88],                                             // מעבר בטוח בלבד
+  54: [89, 90],                                         // מכשול בלבד
+  60: [86], 72: [86],                                   // גורר, משך מעל 200 מ׳ — מעוין
+};
+
+/** Plates shown with `n` on the back of its card: by day for a light, by night otherwise. */
+export function partnersOf(n) {
+  if (n <= 74) return DAY_FOR_LIGHT[n] ?? [];
+  return Object.keys(DAY_FOR_LIGHT)
+    .map(Number)
+    .filter((light) => DAY_FOR_LIGHT[light].includes(n));
+}
+
+/** The images-practice deck: every plate with an official meaning, minus the sound distractors and 127. */
+export const PRACTICE_SIGNALS = SIGNALS.filter((s) => s.he !== DISTRACTOR && s.n < 127);

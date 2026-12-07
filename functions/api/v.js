@@ -19,6 +19,7 @@ import manifest from '../../subjects/manifest.json';
 const SCREENS = new Set([
   'home',
   'signals',
+  'signals-practice',
   'subject',
   'learn',
   'practice',

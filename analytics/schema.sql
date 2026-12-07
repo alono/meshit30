@@ -11,7 +11,7 @@
 CREATE TABLE IF NOT EXISTS hits (
   day     TEXT    NOT NULL,             -- 'YYYY-MM-DD', UTC
   aid     TEXT    NOT NULL,             -- random device id, minted in the browser
-  screen  TEXT    NOT NULL,             -- home | signals | subject | learn | …
+  screen  TEXT    NOT NULL,             -- home | signals | signals-practice | subject | learn | …
   subject TEXT    NOT NULL DEFAULT '',  -- subject slug, '' off the subject screens
   n       INTEGER NOT NULL DEFAULT 1,   -- times that device opened it that day
   PRIMARY KEY (day, aid, screen, subject)
