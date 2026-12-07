@@ -8,6 +8,7 @@
 //
 //   /                            home
 //   /signals                     אורות וסימנים
+//   /signals/practice            תרגול תמונות
 //   /s/<slug>                    subject menu
 //   /s/<slug>/<mode>             learn | practice | exam | study | progress | browse
 //   /s/<slug>/exam/results       results
@@ -23,6 +24,7 @@ const MODES = new Set(['learn', 'practice', 'exam', 'study', 'progress', 'browse
 export const SCREENS = [
   'home',
   'signals',
+  'signals-practice',
   'subject',
   'learn',
   'practice',
@@ -37,7 +39,7 @@ const HOME = { slug: null, mode: null };
 
 export function toPath({ slug, mode, finished }) {
   if (!slug) return '/';
-  if (slug === 'signals') return '/signals';
+  if (slug === 'signals') return mode === 'practice' ? '/signals/practice' : '/signals';
   if (!mode) return `/s/${slug}`;
   if (mode === 'exam' && finished) return `/s/${slug}/exam/results`;
   return `/s/${slug}/${mode}`;
@@ -51,7 +53,7 @@ export function toPath({ slug, mode, finished }) {
 export function fromPath(pathname) {
   const parts = pathname.split('/').filter(Boolean);
   if (parts.length === 0) return HOME;
-  if (parts[0] === 'signals') return { slug: 'signals', mode: null };
+  if (parts[0] === 'signals') return { slug: 'signals', mode: parts[1] === 'practice' ? 'practice' : null };
   if (parts[0] !== 's' || !activeSubjects.some((s) => s.slug === parts[1])) return HOME;
 
   const slug = parts[1];
@@ -62,7 +64,7 @@ export function fromPath(pathname) {
 
 export function screenOf({ slug, mode, finished }) {
   if (!slug) return 'home';
-  if (slug === 'signals') return 'signals';
+  if (slug === 'signals') return mode === 'practice' ? 'signals-practice' : 'signals';
   if (!mode) return 'subject';
   if (mode === 'exam' && finished) return 'results';
   return mode;

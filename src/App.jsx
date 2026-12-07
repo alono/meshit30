@@ -18,7 +18,7 @@ import OpenPractice from './screens/OpenPractice.jsx';
 import OpenExam from './screens/OpenExam.jsx';
 import OpenResults from './screens/OpenResults.jsx';
 import ProgressScreen from './screens/Progress.jsx';
-import Signals from './screens/Signals.jsx';
+import Signals, { SignalsPractice } from './screens/Signals.jsx';
 import Browse from './screens/Browse.jsx';
 
 // Titles come from the subject's language (i18n.js). A subject without a
@@ -128,7 +128,7 @@ export default function App() {
 
   const title =
     slug === 'signals'
-      ? 'אורות וסימנים'
+      ? `אורות וסימנים${mode === 'practice' ? ' · תרגול תמונות' : ''}`
       : !slug
         ? 'משיט 30'
         : `${meta ? subjectTitle(meta) : ''}${mode ? ` · ${t.modes[mode]?.[0]}` : ''}`;
@@ -167,7 +167,8 @@ export default function App() {
         <Home progress={overview} onOpen={setSlug} theme={theme} onThemeChange={changeTheme} />
       )}
 
-      {slug === 'signals' && <Signals />}
+      {slug === 'signals' && !mode && <Signals onPractice={() => setMode('practice')} />}
+      {slug === 'signals' && mode === 'practice' && <SignalsPractice />}
 
       {slug && slug !== 'signals' && !subject && !error && <p className="meta">{t.loading}</p>}
 
