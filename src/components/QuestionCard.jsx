@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import TermText from './TermText.jsx';
 import { strings } from '../lib/i18n.js';
+import { signalOfFigure } from '../data/signals.js';
 
 /**
  * One question with its four options.
@@ -107,6 +108,11 @@ export default function QuestionCard({
       </div>
 
       {reveal && showNote && question.note && <p className="notice">{t.note(question.note)}</p>}
+      {/* Once answered, say what each cited plate is, in the booklet's own words. */}
+      {reveal && t.plate && question.figures?.map((fig) => {
+        const signal = signalOfFigure(fig.src);
+        return signal && <p key={fig.src} className="meta">{t.plate(signal.n, signal.he)}</p>;
+      })}
       {children}
     </section>
   );

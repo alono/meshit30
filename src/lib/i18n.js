@@ -36,6 +36,8 @@ const HE = {
   questionOf: (i, n) => `שאלה ${i} מתוך ${n}`,
   reconstructed: ' · נוסח משוחזר',
   note: (s) => `הערה: ${s}`,
+  // Hebrew only: the booklet's key (src/data/signals.js) has no verified English wording.
+  plate: (n, meaning) => `תמונה ${n}: ${meaning}`,
   // Practice
   allQuestions: 'כל השאלות',
   wrongOnes: 'שאלות שטעית בהן',
