@@ -88,23 +88,32 @@ export default function QuestionCard({
       )}
 
       <div className="options">
-        {keys.map((key) => (
-          <button
-            key={key}
-            type="button"
-            className={classFor(key)}
-            disabled={reveal || !onPick}
-            onClick={() => onPick?.(key)}
-          >
-            <span className="key" aria-hidden="true">{key}</span>
-            <span>
-              <TermText text={question.options[key]} terms={termRecords} enabled={reveal} />
-              {reveal && question.reconstructed?.includes(key) && (
-                <span className="meta">{t.reconstructed}</span>
-              )}
-            </span>
-          </button>
-        ))}
+        {keys.map((key) => {
+          // An answer that is only "picture N" carries its plate, so the booklet
+          // is not needed; once answered it also says what the plate is.
+          const plate = question.optionFigures?.[key];
+          const signal = plate && signalOfFigure(plate);
+          const remark = reveal && signal && t.plate(signal);
+          return (
+            <button
+              key={key}
+              type="button"
+              className={classFor(key)}
+              disabled={reveal || !onPick}
+              onClick={() => onPick?.(key)}
+            >
+              <span className="key" aria-hidden="true">{key}</span>
+              <span>
+                <TermText text={question.options[key]} terms={termRecords} enabled={reveal} />
+                {reveal && question.reconstructed?.includes(key) && (
+                  <span className="meta">{t.reconstructed}</span>
+                )}
+                {plate && <img className="optfig" src={plate} alt="" loading="lazy" />}
+                {remark && <span className="meta optnote">{remark}</span>}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {reveal && showNote && question.note && <p className="notice">{t.note(question.note)}</p>}

@@ -102,7 +102,13 @@
     "ד": "כמתואר בתמונה 22.",
     "ב": "כמתואר בתמונה 2."
    },
-   "correct": "ד"
+   "correct": "ד",
+   "optionFigures": {
+    "ג": "/signals/t-025.png",
+    "א": "/signals/t-066.png",
+    "ד": "/signals/t-022.png",
+    "ב": "/signals/t-002.png"
+   }
   },
   {
    "id": 7,
@@ -228,7 +234,12 @@
      "src": "/signals/t-039.png",
      "caption": "תמונה 39"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ג": "/signals/t-083.png",
+    "א": "/signals/t-084.png",
+    "ב": "/signals/t-081.png"
+   }
   },
   {
    "id": 15,
@@ -312,7 +323,12 @@
      "src": "/signals/t-053.png",
      "caption": "תמונה 53"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ג": "/signals/t-085.png",
+    "א": "/signals/t-082.png",
+    "ב": "/signals/t-086.png"
+   }
   },
   {
    "id": 21,
@@ -768,7 +784,13 @@
     "ד": "תמונה 122.",
     "ב": "תמונה 118."
    },
-   "correct": "ד"
+   "correct": "ד",
+   "optionFigures": {
+    "ג": "/signals/t-120.png",
+    "א": "/signals/t-112.png",
+    "ד": "/signals/t-122.png",
+    "ב": "/signals/t-118.png"
+   }
   },
   {
    "id": 58,
@@ -856,7 +878,13 @@
     "ד": "תמונה 122.",
     "ב": "תמונה 118."
    },
-   "correct": "א"
+   "correct": "א",
+   "optionFigures": {
+    "ג": "/signals/t-120.png",
+    "א": "/signals/t-116.png",
+    "ד": "/signals/t-122.png",
+    "ב": "/signals/t-118.png"
+   }
   },
   {
    "id": 63,
@@ -1016,7 +1044,13 @@
      "src": "/signals/t-098.png",
      "caption": "תמונה 98"
     }
-   ]
+   ],
+   "optionFigures": {
+    "א": "/signals/t-026.png",
+    "ב": "/signals/t-061.png",
+    "ג": "/signals/t-070.png",
+    "ד": "/signals/t-033.png"
+   }
   },
   {
    "id": 74,
@@ -4389,7 +4423,12 @@
      "src": "/signals/t-053.png",
      "caption": "תמונה 53"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ב": "/signals/t-082.png",
+    "ג": "/signals/t-078.png",
+    "ד": "/signals/t-086.png"
+   }
   },
   {
    "id": 314,
@@ -4407,7 +4446,13 @@
      "src": "/signals/t-039.png",
      "caption": "תמונה 39"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ג": "/signals/t-083.png",
+    "א": "/signals/t-079.png",
+    "ד": "/signals/t-081.png",
+    "ב": "/signals/t-080.png"
+   }
   },
   {
    "id": 315,
@@ -4635,7 +4680,13 @@
      "src": "/signals/t-055.png",
      "caption": "תמונה 55"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ג": "/signals/t-088.png",
+    "א": "/signals/t-083.png",
+    "ד": "/signals/t-084.png",
+    "ב": "/signals/t-079.png"
+   }
   },
   {
    "id": 326,
@@ -5003,7 +5054,12 @@
      "src": "/signals/t-038.png",
      "caption": "תמונה 38"
     }
-   ]
+   ],
+   "optionFigures": {
+    "א": "/signals/t-084.png",
+    "ב": "/signals/t-075.png",
+    "ג": "/signals/t-083.png"
+   }
   },
   {
    "id": 343,
@@ -5041,7 +5097,13 @@
     "ד": "תמונה 16.",
     "ב": "תמונה 74."
    },
-   "correct": "ב"
+   "correct": "ב",
+   "optionFigures": {
+    "ג": "/signals/t-071.png",
+    "א": "/signals/t-062.png",
+    "ד": "/signals/t-016.png",
+    "ב": "/signals/t-074.png"
+   }
   },
   {
    "id": 345,
@@ -5059,7 +5121,13 @@
      "src": "/signals/t-095.png",
      "caption": "תמונה 95"
     }
-   ]
+   ],
+   "optionFigures": {
+    "ג": "/signals/t-013.png",
+    "א": "/signals/t-027.png",
+    "ד": "/signals/t-062.png",
+    "ב": "/signals/t-048.png"
+   }
   },
   {
    "id": 346,

@@ -40,8 +40,9 @@ test('every plate a question cites resolves to that plate\'s meaning', () => {
 
 test('the English edition has an unverified-labelled remark for every plate it cites', () => {
   const { questions } = JSON.parse(readFileSync(new URL('../subjects/seamanship-en/questions.json', import.meta.url), 'utf8'));
-  const cited = questions.flatMap((q) => q.figures ?? []).map((f) => signalOfFigure(f.src)).filter(Boolean);
-  assert.ok(cited.length > 50);
+  const srcs = questions.flatMap((q) => [...(q.figures ?? []).map((f) => f.src), ...Object.values(q.optionFigures ?? {})]);
+  const cited = srcs.map(signalOfFigure).filter(Boolean);
+  assert.ok(cited.length > 90);
   for (const s of cited) assert.match(strings('en').plate(s) ?? '', /^Picture \d+: .+not verified/, `plate ${s.n}`);
   assert.equal(strings('he').plate(signalOfFigure('/signals/t-046.png')), 'תמונה 46: כלי שייט שיש עליו נתב, מפליג שמאלה.');
 });

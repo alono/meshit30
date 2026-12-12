@@ -102,7 +102,13 @@
     "c": "The lights as depicted in picture 25.",
     "d": "The lights as depicted in picture 22."
    },
-   "correct": "d"
+   "correct": "d",
+   "optionFigures": {
+    "a": "/signals/t-066.png",
+    "b": "/signals/t-002.png",
+    "c": "/signals/t-025.png",
+    "d": "/signals/t-022.png"
+   }
   },
   {
    "id": 7,
@@ -228,7 +234,12 @@
      "caption": "Picture 39"
     }
    ],
-   "correct": "b"
+   "correct": "b",
+   "optionFigures": {
+    "a": "/signals/t-084.png",
+    "b": "/signals/t-081.png",
+    "c": "/signals/t-083.png"
+   }
   },
   {
    "id": 15,
@@ -312,7 +323,12 @@
      "caption": "Picture 53"
     }
    ],
-   "correct": "d"
+   "correct": "d",
+   "optionFigures": {
+    "a": "/signals/t-082.png",
+    "b": "/signals/t-086.png",
+    "c": "/signals/t-085.png"
+   }
   },
   {
    "id": 21,
@@ -768,7 +784,13 @@
     "c": "Picture 120.",
     "d": "Picture 122."
    },
-   "correct": "d"
+   "correct": "d",
+   "optionFigures": {
+    "a": "/signals/t-112.png",
+    "b": "/signals/t-118.png",
+    "c": "/signals/t-120.png",
+    "d": "/signals/t-122.png"
+   }
   },
   {
    "id": 58,
@@ -856,7 +878,13 @@
     "c": "Picture 120.",
     "d": "Picture 122."
    },
-   "correct": "a"
+   "correct": "a",
+   "optionFigures": {
+    "a": "/signals/t-116.png",
+    "b": "/signals/t-118.png",
+    "c": "/signals/t-120.png",
+    "d": "/signals/t-122.png"
+   }
   },
   {
    "id": 63,
@@ -1016,7 +1044,13 @@
      "caption": "Picture 98"
     }
    ],
-   "correct": "c"
+   "correct": "c",
+   "optionFigures": {
+    "a": "/signals/t-026.png",
+    "b": "/signals/t-061.png",
+    "c": "/signals/t-070.png",
+    "d": "/signals/t-033.png"
+   }
   },
   {
    "id": 74,
@@ -4389,7 +4423,12 @@
      "caption": "Picture 53"
     }
    ],
-   "correct": "a"
+   "correct": "a",
+   "optionFigures": {
+    "b": "/signals/t-082.png",
+    "c": "/signals/t-078.png",
+    "d": "/signals/t-086.png"
+   }
   },
   {
    "id": 314,
@@ -4407,7 +4446,13 @@
      "caption": "Picture 39"
     }
    ],
-   "correct": "d"
+   "correct": "d",
+   "optionFigures": {
+    "a": "/signals/t-078.png",
+    "b": "/signals/t-080.png",
+    "c": "/signals/t-083.png",
+    "d": "/signals/t-081.png"
+   }
   },
   {
    "id": 315,
@@ -4635,7 +4680,13 @@
      "caption": "Picture 55"
     }
    ],
-   "correct": "d"
+   "correct": "d",
+   "optionFigures": {
+    "a": "/signals/t-083.png",
+    "b": "/signals/t-079.png",
+    "c": "/signals/t-088.png",
+    "d": "/signals/t-084.png"
+   }
   },
   {
    "id": 326,
@@ -5009,7 +5060,12 @@
      "caption": "Picture 38"
     }
    ],
-   "correct": "b"
+   "correct": "b",
+   "optionFigures": {
+    "a": "/signals/t-084.png",
+    "b": "/signals/t-075.png",
+    "c": "/signals/t-083.png"
+   }
   },
   {
    "id": 343,
@@ -5047,7 +5103,13 @@
     "c": "Picture 71.",
     "d": "Picture 16."
    },
-   "correct": "b"
+   "correct": "b",
+   "optionFigures": {
+    "a": "/signals/t-062.png",
+    "b": "/signals/t-074.png",
+    "c": "/signals/t-071.png",
+    "d": "/signals/t-016.png"
+   }
   },
   {
    "id": 345,
@@ -5065,7 +5127,13 @@
      "caption": "Picture 95"
     }
    ],
-   "correct": "c"
+   "correct": "c",
+   "optionFigures": {
+    "a": "/signals/t-027.png",
+    "b": "/signals/t-048.png",
+    "c": "/signals/t-013.png",
+    "d": "/signals/t-062.png"
+   }
   },
   {
    "id": 346,

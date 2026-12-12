@@ -153,6 +153,21 @@ function validate(slug) {
         }
       }
     }
+
+    // Optional plate per option, for answers that are only "picture N". The
+    // number must be the one the option's own text cites, or the learner is
+    // shown the wrong plate under a right answer.
+    if (q.optionFigures !== undefined) {
+      for (const [key, src] of Object.entries(q.optionFigures ?? {})) {
+        const n = Number(String(src).match(/^\/signals\/t-(\d+)\.png$/)?.[1]);
+        if (!q.options?.[key]) errors.push(`${at}: optionFigures names option "${key}", which does not exist`);
+        else if (!n) errors.push(`${at}: optionFigures "${key}" must be a /signals/t-NNN.png plate, got "${src}"`);
+        else if (!existsSync(resolveAsset(src))) errors.push(`${at}: optionFigures "${src}" does not exist`);
+        else if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(q.options[key])) {
+          errors.push(`${at}: option "${key}" does not cite picture ${n}, but optionFigures shows it`);
+        }
+      }
+    }
   }
 
   // Content updates may retire a question whose material changed; survivors are

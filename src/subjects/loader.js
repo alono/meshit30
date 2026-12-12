@@ -89,7 +89,7 @@ export function fold(meta, pool, display, termData, cheatsheet) {
         })),
       };
     }
-    return { ...common, correct: q.correct, options: t.options ?? q.options };
+    return { ...common, correct: q.correct, options: t.options ?? q.options, optionFigures: q.optionFigures };
   });
 
   const lang = meta.lang ?? 'he';

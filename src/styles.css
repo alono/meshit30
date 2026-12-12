@@ -215,6 +215,17 @@ a { color: var(--brand); }
 .option.right .key { background: var(--right); color: var(--on-right); }
 .option.wrong { border-color: var(--wrong); background: var(--wrong-soft); }
 .option.wrong .key { background: var(--wrong); color: var(--on-wrong); }
+/* The plate an answer cites by number, and its meaning once answered. Same
+   baked-in white ground and border as .qfigs img. */
+.optfig {
+  display: block;
+  max-width: 100%;
+  max-height: 120px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.optnote { display: block; margin-top: 4px; }
 
 /* ---------- terms ---------- */
 
