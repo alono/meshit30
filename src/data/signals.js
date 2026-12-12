@@ -195,3 +195,13 @@ export function partnersOf(n) {
 
 /** The images-practice deck: every plate with an official meaning, minus the sound distractors and 127. */
 export const PRACTICE_SIGNALS = SIGNALS.filter((s) => s.he !== DISTRACTOR && s.n < 127);
+
+/**
+ * The plate a question figure shows, for the remark under an answered question.
+ * Undefined for other figures and for the position wheel (127), which is a
+ * diagram rather than a signal.
+ */
+export function signalOfFigure(src) {
+  const n = Number(src.match(/^\/signals\/t-(\d+)\.png$/)?.[1]);
+  return n < 127 ? SIGNALS[n - 1] : undefined;
+}

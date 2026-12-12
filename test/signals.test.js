@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAY_FOR_LIGHT, PRACTICE_SIGNALS, partnersOf } from '../src/data/signals.js';
+import { readFileSync } from 'node:fs';
+import { DAY_FOR_LIGHT, PRACTICE_SIGNALS, partnersOf, signalOfFigure } from '../src/data/signals.js';
 
 test('images practice: 74 lights + 16 day signs + 20 flags + 12 real sound signals', () => {
   assert.equal(PRACTICE_SIGNALS.length, 122);
@@ -21,4 +22,17 @@ test('every pairing joins a light to a day sign or flag in the deck, both ways',
   assert.deepEqual(partnersOf(1), []); // sailing vessel: no day sign
   assert.deepEqual(partnersOf(95), [13]); // Q345, one way only
   assert.ok(!partnersOf(13).includes(95));
+});
+
+test('every plate a question cites resolves to that plate\'s meaning', () => {
+  const { questions } = JSON.parse(readFileSync(new URL('../subjects/seamanship/questions.json', import.meta.url), 'utf8'));
+  const cited = questions.flatMap((q) => q.figures ?? []).filter((f) => f.src.startsWith('/signals/'));
+  assert.ok(cited.length > 100);
+  for (const { src } of cited) {
+    const n = Number(src.match(/\d+/)[0]);
+    if (n === 127) assert.equal(signalOfFigure(src), undefined); // position wheel: no remark
+    else assert.equal(signalOfFigure(src)?.n, n, src);
+  }
+  assert.equal(signalOfFigure('/qimg/yam-cyclone.jpg'), undefined);
+  assert.equal(signalOfFigure('/signals/t-046.png').he, 'כלי שייט שיש עליו נתב, מפליג שמאלה.');
 });
