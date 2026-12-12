@@ -18,6 +18,56 @@ export const SECTIONS = [
 
 const DISTRACTOR = 'מסיח — ללא משמעות רשמית (מופיע בבחינה כתשובה שגויה).';
 
+// English wording for the remark under an answered question in the English
+// edition. NOT official: the booklet key exists only in Hebrew, so these are
+// our own translations and the app labels them as unverified. Only the plates
+// the English edition cites are covered (test/signals.test.js enforces that).
+// "Sailing to port/starboard" follows the English edition's own answers (Q4).
+const SIGNALS_EN = {
+  1: 'Sailing vessel making way through the water, seen from ahead.',
+  8: 'Vessel fishing with nets, seen from ahead.',
+  11: 'Vessel towing and its tow, tow line under 200 m, restricted in its ability to manoeuvre, sailing to port.',
+  14: 'Sailing vessel over 20 m long making way through the water, sailing to starboard.',
+  15: 'Power-driven vessel up to 50 m long (making way through the water), seen from ahead.',
+  16: 'High-speed non-displacement craft (hovercraft), making way through the water, seen from ahead.',
+  24: 'Sailing vessel over 20 m long, sailing to port.',
+  28: 'Towing vessel over 50 m long, tow line under 200 m, seen from ahead.',
+  33: 'Vessel not under command, sailing to port.',
+  35: 'Vessel restricted in its ability to manoeuvre (making way through the water), seen from ahead.',
+  36: 'Power-driven vessel over 50 m long, seen from ahead.',
+  37: 'Sailing vessel over 20 m long making way through the water, seen from astern.',
+  38: 'Vessel constrained by its draught, making way through the water, seen from astern.',
+  39: 'Vessel over 50 m long, aground.',
+  40: 'High-speed non-displacement craft (hovercraft), sailing to starboard.',
+  43: 'Power-driven vessel up to 50 m long, sailing to starboard.',
+  46: 'Vessel with a pilot on board, sailing to port.',
+  53: 'Towing vessel with a tow, tow line under 200 m, sailing to starboard.',
+  55: 'Vessel fishing with nets, sailing to port.',
+  58: 'Sailing vessel over 20 m long (making way through the water), seen from ahead.',
+  61: 'Vessel over 50 m long, at anchor (starboard side).',
+  65: 'Dredger making way through the water, seen on its port side, indicating safe passage near its port side.',
+  66: 'Vessel not under command, making way through the water, seen from ahead.',
+  67: 'Vessel over 50 m long restricted in its ability to manoeuvre, sailing to starboard.',
+  78: 'Towing vessel restricted in its ability to manoeuvre.',
+  80: 'Vessel not under command.',
+  81: 'Vessel aground.',
+  82: 'Sailing vessel also propelled by its engine.',
+  84: 'Trawler at work.',
+  85: 'Net-fishing vessel whose gear extends more than 150 m horizontally from the vessel.',
+  86: 'Towing vessel, tow line over 200 m.',
+  92: 'Flag N: no (negative).',
+  95: 'Flag B: I am loading, unloading or carrying dangerous goods.',
+  97: 'Flag G: I require a pilot.',
+  98: 'Flag A: engaged in diving, keep clear with caution.',
+  104: 'Flag O: man overboard.',
+  106: 'Flag Q: my ship is healthy, requesting permission for free operation within the port.',
+  116: 'I intend to overtake you and pass on your port side.',
+  118: 'Power-driven vessel under way in restricted visibility, stopped and not making way through the water.',
+  119: 'I am in distress and request immediate assistance!',
+  120: 'I am loading, carrying or unloading dangerous cargo / a vessel being towed.',
+  122: 'Vessel restricted in its ability to manoeuvre / constrained by its draught / not under command / sailing vessel / towing vessel, in restricted visibility, making way through the water.',
+};
+
 export const SIGNALS = [
   'מפרשית עושה דרכה במים, מבט מלפנים.',
   'כלי שייט שאורכו מעל 50 מ׳ מוגבל בשל שוקע, עושה דרכו במים — מבט מלפנים.',
@@ -150,7 +200,7 @@ export const SIGNALS = [
   DISTRACTOR,
   // --- מצבי שייט ---
   'מצבים יחסיים בין כלי שייט (A–P): מבטי חרטום, ירכתיים ודפנות.',
-].map((he, i) => ({ n: i + 1, he }));
+].map((he, i) => ({ n: i + 1, he, en: SIGNALS_EN[i + 1] }));
 
 // Night ↔ day pairings for the images practice: each light plate, keyed by its
 // number, lists the day signs (or flag) the same vessel shows by day. The

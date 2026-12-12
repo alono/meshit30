@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
+import { strings } from '../src/lib/i18n.js';
 import { DAY_FOR_LIGHT, PRACTICE_SIGNALS, partnersOf, signalOfFigure } from '../src/data/signals.js';
 
 test('images practice: 74 lights + 16 day signs + 20 flags + 12 real sound signals', () => {
@@ -35,4 +36,12 @@ test('every plate a question cites resolves to that plate\'s meaning', () => {
   }
   assert.equal(signalOfFigure('/qimg/yam-cyclone.jpg'), undefined);
   assert.equal(signalOfFigure('/signals/t-046.png').he, 'כלי שייט שיש עליו נתב, מפליג שמאלה.');
+});
+
+test('the English edition has an unverified-labelled remark for every plate it cites', () => {
+  const { questions } = JSON.parse(readFileSync(new URL('../subjects/seamanship-en/questions.json', import.meta.url), 'utf8'));
+  const cited = questions.flatMap((q) => q.figures ?? []).map((f) => signalOfFigure(f.src)).filter(Boolean);
+  assert.ok(cited.length > 50);
+  for (const s of cited) assert.match(strings('en').plate(s) ?? '', /^Picture \d+: .+not verified/, `plate ${s.n}`);
+  assert.equal(strings('he').plate(signalOfFigure('/signals/t-046.png')), 'תמונה 46: כלי שייט שיש עליו נתב, מפליג שמאלה.');
 });

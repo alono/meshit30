@@ -36,8 +36,7 @@ const HE = {
   questionOf: (i, n) => `שאלה ${i} מתוך ${n}`,
   reconstructed: ' · נוסח משוחזר',
   note: (s) => `הערה: ${s}`,
-  // Hebrew only: the booklet's key (src/data/signals.js) has no verified English wording.
-  plate: (n, meaning) => `תמונה ${n}: ${meaning}`,
+  plate: (s) => `תמונה ${s.n}: ${s.he}`,
   // Practice
   allQuestions: 'כל השאלות',
   wrongOnes: 'שאלות שטעית בהן',
@@ -136,6 +135,8 @@ const EN = {
   questionOf: (i, n) => `Question ${i} of ${n}`,
   reconstructed: ' · reconstructed wording',
   note: (s) => `Note: ${s}`,
+  // The booklet's key is Hebrew only, so the English wording is ours and says so.
+  plate: (s) => s.en && `Picture ${s.n}: ${s.en} (Unofficial translation, not verified.)`,
   allQuestions: 'All questions',
   wrongOnes: 'Questions you got wrong',
   markedOnes: 'Marked questions',
