@@ -109,9 +109,10 @@ export default function QuestionCard({
 
       {reveal && showNote && question.note && <p className="notice">{t.note(question.note)}</p>}
       {/* Once answered, say what each cited plate is, in the booklet's own words. */}
-      {reveal && t.plate && question.figures?.map((fig) => {
+      {reveal && question.figures?.map((fig) => {
         const signal = signalOfFigure(fig.src);
-        return signal && <p key={fig.src} className="meta">{t.plate(signal.n, signal.he)}</p>;
+        const remark = signal && t.plate(signal);
+        return remark && <p key={fig.src} className="meta">{remark}</p>;
       })}
       {children}
     </section>
